@@ -1,8 +1,9 @@
 [project]
 name = "odoo-addons-oca-stock-logistics-reservation"
-version = "20.0.20261203.0"
+version = "20.0.20261209.0"
 dependencies = [
     "odoo-addon-stock_available_to_promise_release==20.0.*",
+    "odoo-addon-stock_quant_manual_assign==20.0.*",
 ]
 classifiers=[
     "Programming Language :: Python",
