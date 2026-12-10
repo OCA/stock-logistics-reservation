@@ -8,6 +8,7 @@
     "website": "https://github.com/OCA/stock-logistics-reservation",
     "author": "Camptocamp, BCIM, Odoo Community Association (OCA)",
     "license": "AGPL-3",
+    "maintainers": ["jbaudoux"],
     "application": False,
     "installable": True,
     "depends": [
