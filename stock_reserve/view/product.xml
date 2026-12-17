@@ -11,7 +11,7 @@
                     name="action_view_reservations"
                     type="object"
                     invisible="not is_storable"
-                    icon="fa-lock"
+                    icon="lock"
                 >
                     <field
                         string="Stock Reservations"
@@ -33,7 +33,7 @@
                     name="action_view_reservations"
                     type="object"
                     invisible="not is_storable"
-                    icon="fa-lock"
+                    icon="lock"
                 >
                     <field
                         string="Stock Reservations"

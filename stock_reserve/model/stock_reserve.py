@@ -2,7 +2,6 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 from odoo import api, fields, models
 from odoo.exceptions import UserError
-from odoo.tools import float_compare
 
 
 class StockReservation(models.Model):
@@ -12,7 +11,7 @@ class StockReservation(models.Model):
 
     * product_id
     * product_uom_qty
-    * product_uom
+    * uom_id
     * name
 
     The following fields are required but have default values that you may
@@ -30,7 +29,7 @@ class StockReservation(models.Model):
 
     _name = "stock.reservation"
     _description = "Stock Reservation"
-    _inherits = {"stock.move": "move_id"}
+    _inherits = {"stock.move": "move_id"}  # noqa: RUF012
 
     name = fields.Char(string="Description", required=True)
     note = fields.Text(string="Notes")
@@ -161,13 +160,13 @@ class StockReservation(models.Model):
 
     @api.onchange("product_id")
     def _onchange_product_id(self):
-        """set product_uom and name from product onchange"""
+        """set uom_id and name from product onchange"""
         # save value before reading of self.move_id as this last one erase
         # product_id value
         self.move_id.product_id = self.product_id._origin or self.product_id
         if self.product_id:
             self.name = self.product_id.display_name
-            self.product_uom = self.product_id.uom_id
+            self.uom_id = self.product_id.uom_id
 
     @api.onchange("product_uom_qty")
     def _onchange_quantity(self):
@@ -191,14 +190,10 @@ class StockReservation(models.Model):
 
     def write(self, vals):
         res = super().write(vals)
-        rounding = self.product_uom.rounding
         if (
             "product_uom_qty" in vals
             and self.state in ["confirmed", "waiting", "partially_available"]
-            and float_compare(
-                self.product_id.virtual_available, 0, precision_rounding=rounding
-            )
-            >= 0
+            and self.uom_id.compare(self.product_id.virtual_available, 0) >= 0
         ):
             self.reserve()
         return res

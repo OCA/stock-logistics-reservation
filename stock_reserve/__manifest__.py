@@ -3,7 +3,7 @@
 {
     "name": "Stock Reservation",
     "summary": "Stock reservations on products",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "author": "Camptocamp, Odoo Community Association (OCA)",
     "category": "Warehouse",
     "license": "AGPL-3",
@@ -14,7 +14,7 @@
         "view/stock_reserve.xml",
         "view/product.xml",
         "data/stock_data.xml",
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "data/cron.xml",
     ],
     "auto_install": False,

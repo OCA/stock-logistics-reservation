@@ -7,6 +7,8 @@ from odoo.addons.base.tests.common import BaseCommon
 
 
 class TestStockReserve(BaseCommon):
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(self):
         super().setUpClass()

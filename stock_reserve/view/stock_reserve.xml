@@ -49,7 +49,7 @@
                             <div>
                                 <field name="product_uom_qty" class="oe_inline" />
                                 <field
-                                    name="product_uom"
+                                    name="uom_id"
                                     groups="uom.group_uom"
                                     class="oe_inline"
                                 />
@@ -91,7 +91,7 @@
                 <field name="product_id" />
                 <field name="move_id" />
                 <field name="product_uom_qty" sum="Total" />
-                <field name="product_uom" />
+                <field name="uom_id" />
                 <field name="date_validity" />
                 <field name="restrict_partner_id" groups="stock.group_tracking_owner" />
                 <field name="location_id" />
@@ -163,7 +163,7 @@
                         string="Product UoM"
                         domain="[]"
                         name="groupby_product_uom"
-                        context="{'group_by': 'product_uom'}"
+                        context="{'group_by': 'uom_id'}"
                     />
                     <filter
                         string="Source Location"
